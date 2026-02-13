@@ -1,0 +1,18 @@
+// Definición del Lenguaje L (Subconjunto de Rust)
+WHITESPACE = _{ " " | "\t" | "\r" | "\n" }
+
+let_kw = { "let" }
+mut_kw = { "mut" }
+ident  = { ASCII_ALPHA ~ (ASCII_ALPHANUMERIC | "_")* }
+num    = { ASCII_DIGIT+ }
+assign = { "=" }
+plus   = { "+" }
+semicolon = { ";" }
+
+// Una operación simple: número + número
+operation = { num ~ (plus ~ num)* }
+
+// Estructura: let mut x = 5 + 3;
+statement = { let_kw ~ mut_kw? ~ ident ~ assign ~ operation ~ semicolon }
+
+file = { SOI ~ statement* ~ EOI }
